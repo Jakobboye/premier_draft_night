@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#37003c">
+  <title>Premier Draft</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">FANTASY PREMIER LEAGUE</p>
+      <h1>Premier Draft</h1>
+    </div>
+    <button id="sync-button" class="button button-secondary" type="button">Sync FPL data</button>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="panel home-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW GAME</p>
+          <h2>Create a draft</h2>
+        </div>
+      </div>
+      <form id="create-game-form" class="form-grid">
+        <label>
+          Game name
+          <input id="game-name" name="name" maxlength="80" placeholder="Friday night league" required>
+        </label>
+        <label>
+          Gameweek
+          <select id="gameweek" name="gameweek" required disabled>
+            <option value="">Loading gameweeks...</option>
+          </select>
+        </label>
+        <button id="create-game-button" class="button button-primary" type="submit" disabled>Create game</button>
+      </form>
+      <div class="game-list-header">
+        <h2>Games</h2>
+        <span id="data-age" class="muted"></span>
+      </div>
+      <div id="game-list" class="game-list"></div>
+    </section>
+
+    <section id="game-panel" class="panel" hidden></section>
+  </main>
+
+  <template id="empty-state-template">
+    <div class="empty-state">
+      <h3>No games yet</h3>
+      <p>Create a game, add participants, and start drafting.</p>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

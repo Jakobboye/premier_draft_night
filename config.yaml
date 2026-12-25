@@ -1,0 +1,22 @@
+name: Premier Draft
+version: "0.1.0"
+slug: premier_draft
+description: "Draft fantasy Premier League teams for a selected gameweek."
+url: https://github.com/Jakobboye/premier_draft
+arch:
+  - aarch64
+  - amd64
+  - armv7
+startup: application
+boot: auto
+init: false
+ingress: true
+ingress_port: 8000
+panel_icon: mdi:soccer
+panel_title: Premier Draft
+panel_admin: false
+map:
+  - data:rw
+options: {}
+schema: {}
+
