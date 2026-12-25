@@ -24,19 +24,19 @@ Python 3.12 or newer is required.
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 py -m pip install -r requirements.txt
-py -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+py -m uvicorn app.main:app --host 0.0.0.0 --port 8989
 ```
 
-Open `http://localhost:8000` on the host computer, or `http://<host-LAN-IP>:8000`
+Open `http://localhost:8989` on the host computer, or `http://<host-LAN-IP>:8989`
 from another device on the same private network. The database is created under
 `data/` by default.
 
-On Windows, allow port 8000 for the Private profile from an elevated
+On Windows, allow port 8989 for the Private profile from an elevated
 PowerShell prompt if Windows Firewall blocks other devices:
 
 ```powershell
-New-NetFirewallRule -DisplayName "Premier Draft TCP 8000" `
-  -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8000 -Profile Private
+New-NetFirewallRule -DisplayName "Premier Draft TCP 8989" `
+  -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8989 -Profile Private
 ```
 
 Select **Sync FPL data** after the first launch and before creating a game.
@@ -45,10 +45,10 @@ Select **Sync FPL data** after the first launch and before creating a game.
 
 ```powershell
 docker build -t premier-draft .
-docker run --rm -p 8000:8000 -v premier-draft-data:/data premier-draft
+docker run --rm -p 8989:8989 -v premier-draft-data:/data premier-draft
 ```
 
-Open `http://localhost:8000`.
+Open `http://localhost:8989`.
 
 ## Install in Home Assistant
 
